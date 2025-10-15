@@ -1,0 +1,12 @@
+一些意外：
+我的CMakeList.txt无法编译（所以代码没有进行实际运行和调试，没有ozone截图）用了纳新环境配置里的几种办法都无法生成.elf文件，vscode里文件之间的include也有问题，总是报uintx_t类型未定义或者或者某某结构未定义，检查了纳新环境配置里所有必需的我都已经安装并把路径添加到环境变量了。问过ai试了很多方法还是没有成功，不太好意思在群里问，想下周当面问一下怎么回事。
+
+对文件结构不太清楚所以很多函数都定义在main.c文件里了，没有用task.cpp，抱歉抱歉（关于文件结构也想问一下）
+
+
+关于内容：
+主要定义了uart和can各自的encode和decoe函数，其中can的decode定义在HW_can.c中，其余三个在main.c，
+发送数据以及反转led都写在定时器中断回调函数HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)里
+接收数据过程写在中断回调函数HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)和HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)里
+
+can通信那个结构体中的value2和flag不知道该写什么
