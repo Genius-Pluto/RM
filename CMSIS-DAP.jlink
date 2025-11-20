@@ -1,0 +1,7 @@
+// 选择CMSIS-DAP作为调试探头
+USB = CMSIS-DAP
+// 选择SWD接口，速度设为4MHz
+Interface = SWD
+Speed = 4000
+// 如果需要，可以在这里添加其他命令，例如复位方式
+// ResetType = 0
